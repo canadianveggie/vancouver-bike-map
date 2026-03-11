@@ -1,0 +1,36 @@
+Start with 2022 map
+
+merge in Vancouver data
+ - look for overlapping segments
+ - add year info
+ - figure out what to do with segments that switch comfort
+
+add start_year and end_year to all segments not in Vancouver
+
+set start_year = 2022
+
+compare with 2019
+- set start_year = 2019 if in new data
+- if not existing data, set end_year = 2021
+
+compare with 2016
+- set start_year = 2016 if in new data
+- if not in existing data, set end_year = 2018
+
+
+generic
+add_older_data_set(data_to_add, year, existing_data):
+   not_existing, matching, only_existing: find_matching_segments
+   not_existing[start_year] = year
+   not_existing[end_year] = min(existing_data["start_year"]) - 1
+   matching[start_year] = year
+
+map of 2012/2006
+manual grab segments that are on the map (only do segments that also existing in latest map)
+ set start_year = 2012/2006
+
+
+
+animation has:
+all years for Vancouver
+2006, 2012, (2016), 2019, 2022 for rest of Metro Vancouver
